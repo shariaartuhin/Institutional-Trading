@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institutional Trading Playbook | NQ & ES</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg-color: #f5f5f7;
+    --sidebar-bg: #ffffff;
+    --text-primary: #1d1d1f;
+    --text-secondary: #86868b;
+    --accent-blue: #0066cc;
+    --accent-green: #28a745;
+    --accent-red: #ff3b30;
+    --border-color: #d2d2d7;
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.5;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    width: 300px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 40px 20px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.sidebar h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin-bottom: 12px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.sidebar a:hover {
+    color: var(--accent-blue);
+}
+
+/* Main Content Area */
+.main-content {
+    margin-left: 300px;
+    padding: 80px 60px;
+    max-width: 1100px;
+    width: 100%;
+}
+
+.content-wrapper {
+    background: #ffffff;
+    padding: 60px;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+}
+
+/* Typography */
+h1 {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+    color: #000;
+}
+
+h2 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-top: 60px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+h3 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 40px;
+    margin-bottom: 16px;
+}
+
+p {
+    margin-bottom: 20px;
+    font-size: 17px;
+    color: #424245;
+}
+
+/* Special Components */
+blockquote {
+    border-left: 4px solid var(--accent-blue);
+    background: #f0f7ff;
+    padding: 24px;
+    margin: 30px 0;
+    border-radius: 0 12px 12px 0;
+    font-style: italic;
+    font-size: 18px;
+}
+
+.module-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--accent-blue);
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 30px 0;
+}
+
+th {
+    background: #f5f5f7;
+    text-align: left;
+    padding: 16px;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border-color);
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Code Blocks */
+pre {
+    background: #1d1d1f;
+    color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+code {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 14px;
+}
+
+/* Custom classes for the Playbook */
+.grading-a-plus { color: var(--accent-blue); font-weight: bold; }
+.strategy-box {
+    border: 1px solid var(--border-color);
+    padding: 30px;
+    border-radius: 16px;
+    margin: 30px 0;
+    background: #fafafa;
+}
+
+@media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main-content { margin-left: 0; padding: 40px 20px; }
+    .content-wrapper { padding: 30px; }
+}
+</style>
+</head>
+<body>
+    <nav class="sidebar">
+        <h2>Modules</h2>
+        <ul>
+            <li><a href="#foreword">Foreword</a></li>
+            <li><a href="#module-1-foundations-of-futures-trading">1. Foundations</a></li>
+            <li><a href="#module-2-core-concepts-tools">2. Core Concepts</a></li>
+            <li><a href="#module-3-the-trading-strategies">3. Strategies</a></li>
+            <li><a href="#module-4-market-context-filtering">4. Market Context</a></li>
+            <li><a href="#module-5-setup-grading-execution">5. Grading & Execution</a></li>
+            <li><a href="#module-6-the-trade-journal-continuous-improvement">6. Continuous Improvement</a></li>
+        </ul>
+        <div style="margin-top: 60px; padding-top: 20px; border-top: 1px solid #eee;">
+            <p style="font-size: 12px; color: #888;">&copy; 2026 Institutional Research</p>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="content-wrapper">
+            <h1 id="the-institutional-trading-playbook-mastering-nq-es-futures">The Institutional Trading Playbook: Mastering NQ &amp; ES Futures</h1>
+<h2 id="foreword-the-path-to-consistent-profitability">Foreword: The Path to Consistent Profitability</h2>
+<p>Welcome, aspiring institutional traders. This playbook is your comprehensive guide to navigating the complex yet rewarding world of NQ and ES futures. Our philosophy is rooted in consistency, meticulous risk management, and a deep understanding of market mechanics. We believe that true edge comes not from chasing every move, but from patiently executing high-probability setups with precision and discipline. This playbook will equip you with the knowledge and tools to develop an institutional mindset, identify actionable opportunities, and manage your capital like a professional.</p>
+<h2 id="module-1-foundations-of-futures-trading">Module 1: Foundations of Futures Trading</h2>
+<h3 id="11-what-are-futures-contracts">1.1 What are Futures Contracts?</h3>
+<p>Futures contracts are standardized legal agreements to buy or sell a specific commodity or asset at a predetermined price at a specified time in the future. In this playbook, we focus on <strong>NQ (Nasdaq 100 E-mini Futures)</strong> and <strong>ES (S&amp;P 500 E-mini Futures)</strong>, which are highly liquid, electronically traded contracts representing the performance of the Nasdaq 100 and S&amp;P 500 indices, respectively. They offer leverage and the ability to profit from both rising and falling markets.</p>
+<h3 id="12-the-importance-of-timeframes">1.2 The Importance of Timeframes</h3>
+<p>Understanding multiple timeframes is crucial for gaining a holistic market perspective. We will primarily use a <strong>5-minute chart</strong> for entry and exit decisions, as it provides sufficient detail for intraday movements while filtering out excessive noise. For determining the <strong>Higher Timeframe (HTF) bias</strong>, we will consult the <strong>1-hour or 4-hour charts</strong>. This multi-timeframe approach helps us align our short-term trades with the broader market direction, significantly increasing our probability of success.</p>
+<h3 id="13-the-hierarchy-of-trading-success">1.3 The Hierarchy of Trading Success</h3>
+<p>To succeed as an institutional trader, you must understand the hierarchy of importance. Most beginners focus 90% of their energy on "The Strategy," but professional success is built from the bottom up:</p>
+<ol>
+<li><strong>Psychology (The Foundation):</strong> Mastering your emotions, overcoming the fear of missing out (FOMO), and developing the discipline to follow rules even during losing streaks.</li>
+<li><strong>Risk Management (The Pillar):</strong> Protecting your capital at all costs. You cannot trade if you have no money left. This includes position sizing, stop-loss discipline, and understanding drawdown.</li>
+<li><strong>Strategy (The Tool):</strong> The specific rules and setups (like ORB and Volume Profile) that give you a statistical edge over thousands of trades.</li>
+</ol>
+<h3 id="14-institutional-mindset-consistency-risk-management">1.4 Institutional Mindset: Consistency &amp; Risk Management</h3>
+<p>Unlike retail traders who often chase quick profits, institutional traders prioritize <strong>capital preservation</strong> and <strong>consistent, repeatable returns</strong>. This means:
+- <strong>Risk Management First:</strong> Never risk more than a predefined percentage of your capital per trade (e.g., 0.5% - 1%).
+- <strong>Positive Expectancy:</strong> Only take trades where the potential reward significantly outweighs the risk (e.g., minimum 1:2 Risk-to-Reward ratio).
+- <strong>Discipline:</strong> Adhere strictly to your trading plan, avoiding emotional decisions.
+- <strong>Patience:</strong> Wait for high-probability setups; do not force trades.</p>
+<h3 id="15-understanding-market-participants">1.5 Understanding Market Participants</h3>
+<p>To trade like an institution, you must understand who else is in the market:
+- <strong>Commercial Hedgers:</strong> Large companies (e.g., airlines, tech giants) using futures to lock in prices for their business operations. They aren't trading for "profit" in the same way we are.
+- <strong>Institutional Speculators:</strong> Hedge funds and investment banks (like Goldman Sachs or JP Morgan) that move massive volume. They are the "Smart Money" we want to follow.
+- <strong>Retail Traders:</strong> Individual traders who often lack a formal plan and trade emotionally. We aim to identify where retail is trapped to find our high-probability entries.</p>
+<h2 id="module-2-core-concepts-tools">Module 2: Core Concepts &amp; Tools</h2>
+<h3 id="21-opening-range-breakout-orb">2.1 Opening Range Breakout (ORB)</h3>
+<p>The Opening Range Breakout (ORB) strategy identifies the price range established during the initial minutes of a trading session. This range often acts as a magnet or a springboard for subsequent price action. For NQ and ES, we define the ORB as the <strong>High and Low of the first 15 minutes of the Regular Trading Hours (RTH) session (09:30 - 09:45 EST)</strong>.</p>
+<h3 id="22-fair-value-gap-fvg-institutional-footprints">2.2 Fair Value Gap (FVG): Institutional Footprints</h3>
+<p>A Fair Value Gap (FVG), also known as an Imbalance or Liquidity Void, is a three-candle pattern that indicates an inefficient price delivery where buying or selling pressure was so strong that price moved quickly, leaving a gap between the wicks of the first and third candles. Institutions often use these areas to rebalance their positions.</p>
+<p><strong>Defining a Valid FVG (Bullish Example):</strong>
+1.  <strong>Candle 1:</strong> A candle (e.g., bearish or neutral).
+2.  <strong>Candle 2:</strong> A strong bullish candle that displaces price upwards.
+3.  <strong>Candle 3:</strong> A bullish candle.</p>
+<p>An FVG is present if the <strong>low of Candle 3 is higher than the high of Candle 1</strong>. The empty space between these two points is the FVG. For a bearish FVG, the opposite applies: the high of Candle 3 is lower than the low of Candle 1.</p>
+<p><strong>Rules for FVG Validity:</strong>
+-   The gap must be visually distinct; there should be no overlap between the wicks of Candle 1 and Candle 3.
+-   The FVG must be created by a strong <strong>displacement candle</strong> (Candle 2), indicating significant institutional order flow.
+-   The FVG should align with the direction of the prevailing trend or breakout.</p>
+<h3 id="23-engulfing-candles-reversal-continuation-signals">2.3 Engulfing Candles: Reversal &amp; Continuation Signals</h3>
+<p>An engulfing candle is a powerful two-candle pattern indicating a strong shift in momentum. It suggests that buyers (bullish engulfing) or sellers (bearish engulfing) have taken control.</p>
+<p><strong>Defining a Valid Engulfing Candle:</strong>
+-   <strong>Bullish Engulfing:</strong> The second candle's body completely covers (engulfs) the first candle's body. The second candle's open is below the first candle's close, and its close is above the first candle's open. Ideally, the second candle's close is near its high.
+-   <strong>Bearish Engulfing:</strong> The second candle's body completely covers (engulfs) the first candle's body. The second candle's open is above the first candle's close, and its close is below the first candle's open. Ideally, the second candle's close is near its low.</p>
+<p><strong>When to Exercise Caution (Ignore Engulfing Candles):</strong>
+-   <strong>Excessive Size:</strong> If the engulfing candle is unusually large (e.g., more than twice the Average True Range), the stop loss required might be too wide, negatively impacting your Risk-to-Reward ratio.
+-   <strong>Low Volume:</strong> Engulfing candles formed on significantly lower volume than average may lack conviction.
+-   <strong>Major Resistance/Support:</strong> If an engulfing candle closes directly into a strong higher timeframe resistance or support level, its effectiveness as a continuation signal may be diminished.
+-   <strong>Doji Engulfing:</strong> An engulfing pattern where the second candle has a very small body (a doji) despite engulfing the previous candle. This indicates indecision rather than strong conviction.</p>
+<h3 id="24-volume-profile-uncovering-market-structure">2.4 Volume Profile: Uncovering Market Structure</h3>
+<p>Volume Profile is an advanced charting tool that displays the distribution of trading volume at different price levels over a specified period. It reveals where the most (and least) trading activity occurred, providing insights into market acceptance and rejection areas. We will focus on the <strong>Overnight Volume Profile</strong> (from Globex open at 18:00 EST to RTH open at 09:30 EST).</p>
+<p><strong>Key Volume Profile Levels:</strong>
+-   <strong>Point of Control (POC):</strong> The price level with the highest traded volume. It represents the fairest price where the most agreement occurred.
+-   <strong>Value Area (VA):</strong> The price range where approximately 70% of the total volume was traded. It indicates the prices that the market 
+considered acceptable.
+-   <strong>Value Area High (VAH):</strong> The upper boundary of the Value Area.
+-   <strong>Value Area Low (VAL):</strong> The lower boundary of the Value Area.
+-   <strong>High Volume Nodes (HVN):</strong> Price levels with significantly higher volume than surrounding levels. They act as "magnets" or areas of strong support/resistance.
+-   <strong>Low Volume Nodes (LVN):</strong> Price levels with minimal volume. Price tends to move quickly through these areas, as there is little historical interest.</p>
+<h2 id="module-3-the-trading-strategies">Module 3: The Trading Strategies</h2>
+<h3 id="31-strategy-1-the-long-orb-continuation">3.1 Strategy 1: The Long ORB Continuation</h3>
+<p>This strategy aims to capture strong bullish momentum following a breakout from the initial 15-minute opening range, using FVGs for precise entry points.</p>
+<p><strong>Context:</strong> Bullish Higher Timeframe (HTF) bias (1H or 4H chart showing Higher Highs and Higher Lows).
+<strong>Timeframe:</strong> 5-minute chart.</p>
+<p><strong>Execution Steps:</strong>
+1.  <strong>Define the ORB:</strong> Mark the High and Low of the first 15 minutes of the RTH session (09:30 - 09:45 EST).
+2.  <strong>Identify the Breakout:</strong> Wait for a 5-minute candle to break and <strong>close</strong> above the ORB High.
+3.  <strong>Confirm Displacement:</strong> The breakout must create a valid bullish FVG. This confirms institutional participation.
+4.  <strong>Wait for Retracement:</strong> Price must retrace back into the FVG.
+5.  <strong>Validate the Retracement:</strong> During the retracement, price must respect the ORB High. It may wick below it, but a 5-minute candle must not close below the ORB High.
+6.  <strong>Identify the Trigger:</strong> A valid bullish engulfing candle must form inside or touching the FVG.
+7.  <strong>Entry:</strong> Enter Long on the close of the bullish engulfing candle.
+8.  <strong>Stop Loss:</strong> Place the stop loss 1 tick below the low of the FVG (FVG invalidation). <em>Rationale: If the FVG is fully violated, the institutional order flow has likely failed. Placing the stop below the ORB High is often too wide and reduces the Risk-to-Reward ratio.</em>
+9.  <strong>Target:</strong> Set an initial target of 2R (Risk). For example, if your stop loss is 10 points, your target is 20 points.</p>
+<h3 id="32-strategy-2-the-short-overnight-volume-profile-continuation">3.2 Strategy 2: The Short Overnight Volume Profile Continuation</h3>
+<p>This strategy utilizes the Overnight Volume Profile to identify high-probability short entries when the market rejects key resistance levels.</p>
+<p><strong>Context:</strong> Bearish Higher Timeframe (HTF) bias (1H or 4H chart showing Lower Highs and Lower Lows).
+<strong>Timeframe:</strong> 5-minute chart.</p>
+<p><strong>Execution Steps:</strong>
+1.  <strong>Define the Overnight Profile:</strong> Calculate the Volume Profile from the Globex open (18:00 EST) to the RTH open (09:30 EST). Identify the POC, VAH, VAL, HVNs, and LVNs.
+2.  <strong>Select the Level:</strong> The highest probability short entries occur at the <strong>VAH</strong> and major <strong>HVNs</strong> located above the POC. <em>Rationale: VAH represents the upper boundary of accepted overnight value. Rejection here indicates sellers defending the value area. HVNs act as resistance. LVNs are typically areas price moves through quickly and are not ideal for reversal entries unless acting as a hard rejection wall.</em>
+3.  <strong>Wait for Approach:</strong> Price must trade up into the selected overnight resistance level (VAH or HVN).
+4.  <strong>Confirm Rejection:</strong> Price must reject the level.
+5.  <strong>Identify the Trigger:</strong> A valid bearish engulfing candle must form at or immediately after touching the level.
+6.  <strong>Entry:</strong> Enter Short on the close of the bearish engulfing candle.
+7.  <strong>Stop Loss:</strong> Place the stop loss 1 tick above the high of the bearish engulfing candle or the swing high of the rejection, whichever is higher.
+8.  <strong>Target:</strong> Set an initial target of 2R, or the Overnight POC (whichever comes first).</p>
+<h2 id="module-4-market-context-filtering">Module 4: Market Context &amp; Filtering</h2>
+<h3 id="41-the-higher-timeframe-htf-filter">4.1 The Higher Timeframe (HTF) Filter</h3>
+<p>Never trade against the dominant trend. Always consult the 1-hour or 4-hour chart to determine the HTF bias.
+-   <strong>Bullish HTF:</strong> Look for Long ORB setups.
+-   <strong>Bearish HTF:</strong> Look for Short Volume Profile setups.
+-   <strong>Neutral HTF:</strong> Exercise caution. You may take setups, but be more selective and consider reducing position size.</p>
+<h3 id="42-market-conditions-to-avoid">4.2 Market Conditions to Avoid</h3>
+<p>Not all market environments are conducive to trading. Avoid trading during:
+-   <strong>Chop/Consolidation:</strong> Tightly range-bound pre-market action with overlapping wicks and no clear direction.
+-   <strong>Low Volume/Holiday Sessions:</strong> Half-days, major bank holidays, or the days immediately preceding them.
+-   <strong>Major News Events:</strong> Do not enter trades 15 minutes before or after Tier 1 macroeconomic data releases (e.g., CPI, FOMC, NFP).
+-   <strong>Inside Days:</strong> If the current day's range is completely inside the previous day's range and volume is declining.</p>
+<h3 id="43-the-influence-of-the-overnight-profile">4.3 The Influence of the Overnight Profile</h3>
+<p>The Overnight Volume Profile provides crucial context for both strategies:
+-   <strong>Long Setups:</strong> If the ORB High breakout occurs directly into an Overnight HVN or VAH, skip the trade or reduce size, as this is immediate resistance.
+-   <strong>Short Setups:</strong> The overnight profile is the primary context. If the overnight profile is highly imbalanced (e.g., a double distribution trend day), fade setups (shorts) are lower probability unless at the extreme of the upper distribution.</p>
+<h2 id="module-5-setup-grading-execution">Module 5: Setup Grading &amp; Execution</h2>
+<h3 id="51-grading-your-setups">5.1 Grading Your Setups</h3>
+<p>Not all setups are created equal. Grading helps you allocate risk appropriately.</p>
+<ul>
+<li><strong>A+ Setup:</strong> HTF bias aligns perfectly. Clean displacement FVG. Engulfing candle closes strongly. No immediate HTF resistance. Time of day is optimal (09:45 - 11:00 EST).</li>
+<li><strong>A Setup:</strong> HTF bias aligns. Valid FVG and Engulfing. Minor intraday resistance nearby but manageable.</li>
+<li><strong>B Setup:</strong> HTF is neutral. FVG is valid but slightly messy (e.g., large wicks nearby). Engulfing is valid but not at the extreme high/low.</li>
+<li><strong>C Setup:</strong> Counter-trend to HTF (Avoid). FVG is barely visible. Engulfing candle is oversized (ruins R:R).</li>
+</ul>
+<h3 id="52-the-professional-backtesting-checklist">5.2 The Professional Backtesting Checklist</h3>
+<p>Before trading live, you must backtest the strategy rigorously.</p>
+<ol>
+<li>Define the exact date range for the backtest.</li>
+<li>Ensure no look-ahead bias (hide future price action).</li>
+<li>Mark the 15-min ORB High/Low.</li>
+<li>Mark Overnight VAH, VAL, POC, and major HVNs.</li>
+<li>Identify HTF Bias (1H/4H).</li>
+<li>Log the exact entry time and price.</li>
+<li>Log the exact stop loss price.</li>
+<li>Log the exact target price (2R).</li>
+<li>Record the outcome (Win/Loss/Breakeven).</li>
+<li>Screenshot the setup at the time of entry.</li>
+</ol>
+<h3 id="53-the-replay-execution-checklist">5.3 The Replay Execution Checklist</h3>
+<p>Use this checklist during live trading or market replay sessions.</p>
+<ol>
+<li><strong>Pre-Market Prep:</strong> Draw Overnight Profile levels. Determine HTF bias. Check economic calendar.</li>
+<li><strong>Session Open:</strong> Wait for the first 15 minutes to close. Draw ORB High/Low.</li>
+<li><strong>Observation:</strong> Watch for 5m candle close outside ORB (Long) or approach to Overnight levels (Short).</li>
+<li><strong>Validation:</strong> Did it leave an FVG? (Long) / Did it reject the level? (Short).</li>
+<li><strong>Trigger:</strong> Wait for the Engulfing candle to close.</li>
+<li><strong>Execution:</strong> Enter on close. Immediately place Stop Loss and Take Profit orders.</li>
+<li><strong>Trade Management:</strong> Hands off until 2R is hit or Stop Loss is hit. No early exits.</li>
+</ol>
+<h2 id="module-6-the-trade-journal-continuous-improvement">Module 6: The Trade Journal &amp; Continuous Improvement</h2>
+<h3 id="61-the-trade-journal-template">6.1 The Trade Journal Template</h3>
+<p>A detailed journal is your most valuable tool for improvement. Record the following for every trade:</p>
+<ul>
+<li>Date &amp; Time</li>
+<li>Asset (NQ/ES)</li>
+<li>Setup Type (Long ORB / Short OVN Profile)</li>
+<li>Setup Grade (A+, A, B, C)</li>
+<li>HTF Bias (Bullish/Bearish/Neutral)</li>
+<li>Entry Price</li>
+<li>Stop Loss Price</li>
+<li>Target Price</li>
+<li>Position Size</li>
+<li>R-Multiple Realized (e.g., +2R, -1R)</li>
+<li>MFE (Maximum Favorable Excursion) - How far did it go in your favor?</li>
+<li>MAE (Maximum Adverse Excursion) - How close did it get to your stop?</li>
+<li>Screenshot Link</li>
+<li>Notes/Emotions</li>
+</ul>
+<h3 id="62-the-path-to-mastery-100-300-500-trades">6.2 The Path to Mastery (100, 300, 500 Trades)</h3>
+<p>Trading is a journey of continuous refinement.</p>
+<ul>
+<li><strong>After 100 Trades:</strong> Analyze Win Rate vs. R:R. If Win Rate is &lt;40%, consider moving the stop loss to the ORB High instead of FVG invalidation to see if it prevents premature stop-outs.</li>
+<li><strong>After 300 Trades:</strong> Analyze MFE/MAE. If MFE consistently reaches 3R before reversing, consider trailing stops or scaling out at 2R and holding a runner for 3R.</li>
+<li><strong>After 500 Trades:</strong> Analyze Time of Day performance. You may find that setups occurring after 11:30 EST have a significantly lower win rate and should be filtered out entirely.</li>
+</ul>
+        </div>
+    </main>
+
+    <script>
+        // Smooth scrolling for sidebar links
+        document.querySelectorAll('.sidebar a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
